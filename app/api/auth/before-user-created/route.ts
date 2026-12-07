@@ -38,7 +38,7 @@ export async function POST(req: Request) {
             message: 'Please sign up with a standard email provider (Gmail, Outlook, Yahoo, iCloud, Proton, or .edu/.gov).',
           },
         },
-        { status: 403 }
+        { status: 200 }
       );
     }
 
