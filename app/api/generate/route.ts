@@ -7,7 +7,8 @@ const PER_MINUTE_LIMIT = 6; // every user
 const PRO_DAILY_LIMIT = 150; // "unlimited" is fair-use
 const REFERRAL_BONUS = 3; // credits for BOTH people
 const REFERRAL_CAP = 10; // max rewarded referrals per referrer
-const MODELS = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite'];
+export const maxDuration = 60;
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3-flash-preview'];
 // Fall through to the next model on these (503/429 = busy, 404/400 = model retired or renamed, 5xx = outage).
 const RETRY_STATUS = new Set([400, 404, 429, 500, 502, 503, 504]);
 
@@ -126,7 +127,7 @@ async function callGemini(apiKey: string, prompt: string): Promise<AiOut | null>
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA, temperature: 0.7 },
         }),
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(15_000),
       });
       const data = await res.json().catch(() => null);
       if (res.ok) {
