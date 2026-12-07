@@ -694,7 +694,8 @@ export default function Page() {
       setHist((h) => [{ id: savedId, n: f.name.trim(), mk, s: o.score, o }, ...h].slice(0, 5));
 
     } catch (e) {
-      flash((e instanceof Error ? e.message : 'Something went wrong.') + ' No credit was used.');
+      const msg = e instanceof Error ? e.message : 'Something went wrong.';
+flash(msg.includes('No credit was used') ? msg : msg + ' No credit was used.');
     } finally {
       setLoad(false);
     }
