@@ -1,4 +1,5 @@
 /* Pure helpers for listing generation (kept separate so they are easy to test). */
+import disposableDomains from 'disposable-email-domains';
 
 export const BANNED = ['best', '#1', 'guarantee', '100%', 'cure', 'free shipping', 'fda', 'eco-friendly'];
 
@@ -88,4 +89,15 @@ export function normalizeEmail(email: string | null | undefined): string {
   if (domain === 'googlemail.com') domain = 'gmail.com';
   if (domain === 'gmail.com') local = local.replace(/\./g, '');
   return `${local}@${domain}`;
+}
+
+const DISPOSABLE_SET = new Set<string>(disposableDomains as string[]);
+
+/** Returns true if the email uses a known temporary/burner domain. */
+export function isDisposableEmail(email: string | null | undefined): boolean {
+  const e = (email ?? '').trim().toLowerCase();
+  const at = e.lastIndexOf('@');
+  if (at < 1) return false;
+  const domain = e.slice(at + 1);
+  return DISPOSABLE_SET.has(domain);
 }
